@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge of Empires — Story Quest & HAU Progression Guide</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --branch:#5a5a5a; /* neutral gray for branch text */
+    --divider:#c3d1ea; /* soft gray-blue lines */
+    --bg:#f6f8ff;
+    --panel:#ffffff;
+    --panel-2:#f0f4ff;
+    --text:#0e1939;
+    --muted:#4b5b82;
+    --accent:#1f5eff;
+    --accent-2:#06b89b;
+    --warn:#ffb703;
+    --diamond:#008ecc;
+    --border:#d7def0;
+    --border-strong:#b9c7ea;
+    --rowline:#dfe6f6;
+    --chip:#eef3ff;
+    --chip-text:#0e1939;
+    --head:#e9efff;
+    --stripe:#f7f9ff;
+  }
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  a{color:var(--accent)}
+  .wrap{max-width:1400px;margin:0 auto;padding:18px}
+  .header{background:linear-gradient(180deg,rgba(255,255,255,1),rgba(233,239,255,0.95));border:1px solid var(--border);padding:18px 20px;border-radius:16px;box-shadow:0 8px 30px rgba(14,25,57,.08)}
+  h1{margin:0 0 6px 0;font-size:28px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 8px 0}
+  .credits{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .credit{background:var(--chip);color:var(--chip-text);padding:8px 10px;border-radius:999px;border:1px solid var(--border);font-size:13px;white-space:nowrap}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;margin-top:16px;overflow:hidden}
+  .panel h2{margin:0;padding:14px 16px;background:var(--head);border-bottom:1px solid var(--border);font-size:18px}
+  .panel .content{padding:12px 14px}
+  .note{color:var(--muted);font-size:14px;margin-top:8px} .note.strong{background:rgba(90,168,255,.10);border:1px solid var(--border);padding:10px 12px;border-radius:10px;color:#e6eeff}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:6px}
+  .tip{background:var(--panel-2);border:1px solid var(--border);padding:10px 12px;border-radius:12px}
+  .tip b{color:var(--accent)}
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:900px}
+  th,td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{position:sticky;top:0;background:var(--head);z-index:2;font-weight:700;text-align:left}
+  tbody tr:nth-child(odd) td{background:var(--stripe)}
+  tr:hover td{background:rgba(122,162,255,.06)}
+  .table-wrap{overflow:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .k{font-feature-settings:"tnum" 1;font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--border);font-size:12px}
+  .warn{background:rgba(255,209,102,.16);border-color:#5a4d1c}
+  .diamond{color:var(--diamond);font-weight:700}
+  .branch{color:#e6b3ff}
+  .filters{display:grid;grid-template-columns:repeat(6, minmax(140px,1fr));gap:8px}
+  .filters .row{display:flex;flex-direction:column;gap:6px}
+  select,input[type="search"]{appearance:none;background:var(--panel-2);border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:10px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .legend .item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .legend .dot{width:12px;height:12px;border-radius:50%}
+  .dot-tech{background:var(--warn)}
+  .dot-diamond{background:var(--diamond)}
+  .tight{margin-top:10px}
+  .advice{margin:10px 0 0 0;background:linear-gradient(90deg, rgba(106,215,255,.12), rgba(126,240,200,.10));border:1px solid rgba(42,58,116,.8);padding:12px 14px;border-radius:12px;color:#e8f6ff}
+  .total{font-weight:800}
+  .pill{display:inline-block;background:rgba(68,209,166,.15);border:1px solid rgba(68,209,166,.35);padding:4px 8px;border-radius:999px;color:#c6ffec;font-size:13px}
+  @media (max-width: 900px){
+    .filters{grid-template-columns:repeat(2, minmax(140px,1fr))}
+    .tips{grid-template-columns:1fr}
+  }
+
+  /* Stronger vertical column separators for readability */
+  #questTable th, #questTable td,
+  .panel .table-wrap table th, .panel .table-wrap table td{
+    border-right:1px solid var(--border-strong);
+  }
+  #questTable th:last-child, #questTable td:last-child,
+  .panel .table-wrap table th:last-child, .panel .table-wrap table td:last-child{border-right:none}
+
+  /* Stronger horizontal separation between quest rows */
+  #questTable tbody tr td{ border-top:1px solid var(--rowline); }
+  #questTable tbody tr:nth-child(odd) td{ background:var(--stripe); }
+
+  /* Slightly thicker divider every 5 rows to visually chunk long lists */
+  #questTable tbody tr:nth-child(5n) td{ box-shadow:inset 0 1px 0 0 var(--border-strong); }
+
+
+  /* Improve quest row contrast */
+  #questTable tbody tr:nth-child(odd) td{background:#ffffff;}
+  #questTable tbody tr:nth-child(even) td{background:#f5f7fb;}
+  #questTable tbody tr td{border-top:1px solid var(--divider);}
+
+  /* Branch text */
+  .branch{color:var(--branch);font-weight:600;}
+
+  /* Static notice readability */
+  .pill{background:#d6f5d6;color:#0e1939;font-weight:600;border:1px solid #b4e2b4;padding:6px 10px;border-radius:8px;}
+
+
+  /* Mixed light/dark for clarity */
+  .panel h2{background:#0f1a3a !important;color:#ffffff !important;border-bottom:1px solid #0c1530}
+  th{background:#e6edff !important;color:#0e1939 !important;border-bottom:1px solid #b9c7ea}
+  /* Stronger alternating rows */
+  #questTable tbody tr:nth-child(odd) td{background:#ffffff !important;}
+  #questTable tbody tr:nth-child(even) td{background:#eef3ff !important;}
+  #questTable tbody tr td{border-top:1px solid #c8d5ff !important;}
+  /* Chunk separators for scanning */
+  #questTable tbody tr:nth-child(6n) td{box-shadow:inset 0 1px 0 0 #9fb4f7}
+  /* Hover highlight */
+  #questTable tbody tr:hover td{background:#fff7cc !important;}
+  /* Center the Research, Diamonds, Branch columns */
+  #questTable th:nth-child(6), #questTable td:nth-child(6),
+  #questTable th:nth-child(7), #questTable td:nth-child(7),
+  #questTable th:nth-child(8), #questTable td:nth-child(8){
+    text-align:center !important; vertical-align:middle !important;
+  }
+  /* Emphasize Tech chip & diamond text */
+  .chip.warn{background:#ffe9b3 !important;border-color:#e6b800 !important;color:#6a4b00 !important;font-weight:700}
+  .diamond{color:#0072ad !important;font-weight:800}
+  /* Branch text neutral & bolder */
+  .branch{color:#444 !important;font-weight:700}
+  /* Vertical column separators */
+  #questTable th, #questTable td{border-right:1px solid #b9c7ea}
+  #questTable th:last-child, #questTable td:last-child{border-right:none}
+
+
+  /* Center align all chips (Tech, Diamond, etc.) */
+  .chip, .chip.warn{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    height:100%;
+    margin:auto;
+    vertical-align:middle !important;
+    text-align:center !important;
+    padding:6px 10px !important;
+  }
+
+
+  /* Force vertical centering in all quest cells */
+  #questTable td{ vertical-align: middle !important; }
+  /* Center chips without stretching cell height */
+  .chip, .chip.warn{
+    display:inline-block !important;
+    vertical-align:middle !important;
+    padding:6px 10px !important;
+    margin:0 auto !important;
+    height:auto !important;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <h1>Forge of Empires — Story Quest & HAU Progression Guide</h1>
+    <p class="sub">Quick-route questing with minimal technologies, smart scouting, and filterable rewards. Optimized for GBG attrition and HAU planning.</p>
+    <div class="credits">
+      <span class="credit">Credits: UberNerd & MooingCat</span>
+      <span class="credit"><a href="https://www.mooingcatguides.com/higher-age-units/af-of-in-ina" target="_blank" rel="noopener">MooingCat Higher Age Units</a></span>
+      <span class="credit"><a href="https://forum.us.forgeofempires.com/index.php?threads/higher-age-units-guide-v2-20.37109/" target="_blank" rel="noopener">UberNerd Higher Age Units v2.20</a></span>
+      <span class="credit">Additional quest breakdown for the HAU journey</span>
+    </div>
+
+    <div class="tips">
+      <div class="tip"><b>Quick Route</b><br>Let the story guide your scouting & sectors. Avoid optional provinces that force extra techs.</div>
+      <div class="tip"><b>Tech Bottleneck</b><br>Only research when required. Unused techs in your current/next age still count toward your plan.</div>
+      <div class="tip"><b>Diamond Efficiency</b><br>Scouting costs <span class="diamond">50💎</span> per province if rushed—use sparingly.</div>
+      <div class="tip"><b>Troops</b><br><b>Hovers (PME)</b> dominate attrition even while you're in Industrial. PME is slightly better (no stealth counters). <b>Industrial Turrets</b> + Rogues + splash; Industrial combat maps are ~1.5× larger.</div>
+    </div>
+  </div>
+
+  <div class="panel tight">
+    <h2>Continent Map — Province Counts & Scout Cost</h2>
+    <div class="content">
+      <div class="advice">💎 <b>Diamond scouting is highly advised</b> for this quick-route approach (keeps story pacing tight). Consider scouting only the provinces your path requires.</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Age</th>
+            <th class="k">Provinces</th>
+            <th class="k">Scout Cost (💎 50 each)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bronze / Colonial Starter</td><td class="k">51</td><td class="k diamond">2,550💎</td></tr>
+          <tr><td>Industrial Age</td><td class="k">4</td><td class="k diamond">200💎</td></tr>
+          <tr><td>Progressive Era</td><td class="k">10</td><td class="k diamond">500💎</td></tr>
+          <tr><td>Modern Era</td><td class="k">11</td><td class="k diamond">550💎</td></tr>
+          <tr><td>Post‑Modern Era (PME)</td><td class="k">12</td><td class="k diamond">600💎</td></tr>
+          <tr><td>Contemporary Era</td><td class="k">10</td><td class="k diamond">500💎</td></tr>
+          <tr><td>Tomorrow Era</td><td class="k">10</td><td class="k diamond">500💎</td></tr>
+          <tr><td>The Future Era</td><td class="k">12</td><td class="k diamond">600💎</td></tr>
+          <tr><td>Arctic Future</td><td class="k">40</td><td class="k diamond">2,000💎</td></tr>
+          <tr><td>Oceanic Future (OF)</td><td class="k">In Progress</td><td class="k">—</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th class="total">Total (excluding OF)</th>
+            <th class="k total">—</th>
+            <th class="k total diamond">8,000💎</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Quest Finder — Filter by Age, Research, Diamonds, Branch, or Text</h2>
+    <div class="content">
+      <div class="filters">
+        <div class="row">
+          <label for="age">Age</label>
+          <select id="age">
+            <option value="">All</option>
+            <option>Early Middle Ages</option>
+            <option>High Middle Ages</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="research">Research Required</label>
+          <select id="research">
+            <option value="">All</option>
+            <option value="yes">Only Research Quests</option>
+            <option value="no">No Research</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="diamonds">Diamond Rewards</label>
+          <select id="diamonds">
+            <option value="">All</option>
+            <option value="yes">Only Quests with Diamonds</option>
+            <option value="no">Hide Diamond Quests</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="branch">Branch</label>
+          <select id="branch">
+            <option value="">All</option>
+            <option value="Karl">Karl</option>
+            <option value="Childerich">Childerich</option>
+            <option value="Ludwig">Ludwig</option>
+            <option value="Merged">Merged</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="compAge">Completion Age Allowed</label>
+          <select id="compAge">
+            <option value="">All</option>
+            <option>Iron Age</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="search">Text Search</label>
+          <input id="search" type="search" placeholder="Search name / requirement / reward">
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="item"><span class="dot dot-tech"></span> Tech Required</div>
+        <div class="item"><span class="dot dot-diamond"></span> Diamond Reward</div>
+        <div class="item"><span class="pill">View-only, static page — no sign-in needed</span></div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:10px">
+        <table id="questTable">
+          <thead>
+            <tr>
+              <th class="k">#</th>
+              <th>Quest</th>
+              <th>Age</th>
+              <th>Requirement</th>
+              <th>Reward</th>
+              <th>Research</th>
+              <th>Diamonds</th>
+              <th>Branch</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Early Middle Ages -->
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">1</td><td>Dawn of a Dark Age</td><td>Early Middle Ages</td><td>Scout Pfefferberg &amp; Dunkelwald</td><td>600 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">2</td><td>Talk to the People</td><td>Early Middle Ages</td><td>Infiltrate 3 sectors of Pfefferberg</td><td>3,000 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">3</td><td>Krautpleaser</td><td>Early Middle Ages</td><td>Pay 2,500 Supplies</td><td>2,700 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">4</td><td>A Letter From The Evil Witch</td><td>Early Middle Ages</td><td>Acquire 1 sector of Pfefferberg</td><td>2,000 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">5</td><td>The Witch Writes Again</td><td>Early Middle Ages</td><td>Acquire a second sector of Pfefferberg</td><td>2,400 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">6</td><td>The Curse</td><td>Early Middle Ages</td><td>Gather 8,000 Supplies</td><td>1,400 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">7</td><td>Back to Pfefferberg</td><td>Early Middle Ages</td><td>Acquire Pfefferberg</td><td>4,000 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">8</td><td>Relief for the People</td><td>Early Middle Ages</td><td>Build 1 Cultural Building</td><td>800 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">9</td><td>Trail of the Witch</td><td>Early Middle Ages</td><td>Scout the province in the northeast</td><td>1,200 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">10</td><td>Passage to the East</td><td>Early Middle Ages</td><td>Acquire Greifental or Dunkelwald</td><td>5,000 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">11</td><td>Scouts to Sturmhohen</td><td>Early Middle Ages</td><td>Scout the eastern province</td><td>1,300 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">12</td><td>Another Curse</td><td>Early Middle Ages</td><td>Gather 9,000 Supplies</td><td>1,300 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">13</td><td>Storm On Sturmhohen</td><td>Early Middle Ages</td><td>Acquire Sturmhohen</td><td>5,000 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">14</td><td>Eyes To The East</td><td>Early Middle Ages</td><td>Scout Kaltenweiher &amp; Teufelsfurt</td><td>1,600 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">15</td><td>The Curse Strikes Again</td><td>Early Middle Ages</td><td>Pay 2,500 Supplies</td><td>2,700 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">16</td><td>Lift Morale</td><td>Early Middle Ages</td><td>Build 3 Decorations</td><td>1,000 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">17</td><td>Reach To The East</td><td>Early Middle Ages</td><td>Acquire Kaltenweiher or Teufelsfurt</td><td>5,500 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">18</td><td>Scout Her Home</td><td>Early Middle Ages</td><td>Scout the eastern province</td><td>1,600 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">19</td><td>Yet Another Curse</td><td>Early Middle Ages</td><td>Gather 10,000 Supplies</td><td>1,500 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">20</td><td>Take The Kaiserin's Castle</td><td>Early Middle Ages</td><td>Acquire 4 sectors of Felssenke</td><td>5,000 Coins</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">21</td><td>Get The Witch</td><td>Early Middle Ages</td><td>Acquire Felssenke</td><td>3,000 Coins; 3,000 Supplies</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+            <tr data-age="Early Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="Iron Age">
+              <td class="k">22</td><td>Four Brothers, One Kingdom</td><td>Early Middle Ages</td><td>Scout Breturia &amp; Canturia</td><td>4 Brick; 4 Dried Herbs</td><td></td><td></td><td></td><td>Can complete in Iron Age</td>
+            </tr>
+
+            <!-- High Middle Ages -->
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">1</td><td>Request For Help</td><td>High Middle Ages</td><td>Pay 7,000 Supplies</td><td>5 Glass; 5 Rope</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">2</td><td>Ludwig's Proposal (by force)</td><td>High Middle Ages</td><td>Acquire Canturia</td><td>9,000 Coins</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">3</td><td>Meet Lothair III</td><td>High Middle Ages</td><td>Acquire Veletrites</td><td>9,000 Coins</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">4</td><td>Brotherly Love</td><td>High Middle Ages</td><td>Have 1 sector in Breturia/Frathia/Jaims/Mons Suiry</td><td>3,000 Supplies</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">5</td><td>Trade with Ludwig</td><td>High Middle Ages</td><td>Pay 7,500 Supplies</td><td>4,000 Coins</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">6</td><td>Help from Ludwig</td><td>High Middle Ages</td><td>Spend a Forge Point</td><td>4,000 Coins</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">7</td><td>Help from Childerich</td><td>High Middle Ages</td><td>Spend a Forge Point</td><td>4,000 Coins</td><td></td><td></td><td></td><td>Alternate branch</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="" data-comp="">
+              <td class="k">8</td><td>Strike Again!</td><td>High Middle Ages</td><td>Have 2 sectors in Breturia/Frathia/Jaims/Mons Suiry</td><td>3,000 Supplies</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Karl" data-comp="">
+              <td class="k">→</td><td>Karl's Plea</td><td>High Middle Ages</td><td>Acquire Jaims</td><td>10,000 Supplies</td><td></td><td></td><td class="branch">Karl</td><td>Path 1</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Childerich" data-comp="">
+              <td class="k">→</td><td>Childerich's Plea</td><td>High Middle Ages</td><td>Acquire Breturia &amp; Frathia</td><td>10,000 Supplies</td><td></td><td></td><td class="branch">Childerich</td><td>Path 2</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Ludwig" data-comp="">
+              <td class="k">→</td><td>Ludwig's Request</td><td>High Middle Ages</td><td>Acquire Breturia, Frathia, or Jaims</td><td>10,000 Supplies</td><td></td><td></td><td class="branch">Ludwig</td><td>Path 3</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Merged" data-comp="">
+              <td class="k">9</td><td>Keep Childerich Busy</td><td>High Middle Ages</td><td>Acquire 3 sectors of Mons Suiry (or 3 in Jaims)</td><td>8,000 Coins</td><td></td><td></td><td class="branch">Merged</td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Merged" data-comp="">
+              <td class="k">10</td><td>Close the Gap</td><td>High Middle Ages</td><td>Acquire Mons Suiry &amp; Scout Moravaria</td><td>6 Glass; 6 Salt</td><td></td><td></td><td class="branch">Merged</td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Merged" data-comp="">
+              <td class="k">11</td><td>Make Peace</td><td>High Middle Ages</td><td>Build a cultural building (or research tech that unlocks one)</td><td>6 Dried Herbs</td><td></td><td></td><td class="branch">Merged</td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Ludwig" data-comp="">
+              <td class="k">→</td><td>Ludwig's Invitation</td><td>High Middle Ages</td><td>Recruit 2 Units &amp; Pay 10,000 Supplies</td><td>20 Brick; 20 Rope</td><td></td><td></td><td class="branch">Ludwig</td><td>Diplomatic path</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Ludwig" data-comp="">
+              <td class="k">→</td><td>Ludwig's Treason</td><td>High Middle Ages</td><td>Have 1 sector of Moravaria</td><td>3,000 Coins</td><td></td><td></td><td class="branch">Ludwig</td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Ludwig" data-comp="">
+              <td class="k">→</td><td>Ludwig's War</td><td>High Middle Ages</td><td>Recruit 4 Units</td><td>20 Brick; 20 Rope</td><td></td><td></td><td class="branch">Ludwig</td><td>Military path</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Ludwig" data-comp="">
+              <td class="k">→</td><td>Ludwig's Assassins</td><td>High Middle Ages</td><td>Have 2 sectors of Moravaria</td><td>3,000 Coins</td><td></td><td></td><td class="branch">Ludwig</td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="no" data-branch="Merged" data-comp="">
+              <td class="k">12</td><td>Payback Time</td><td>High Middle Ages</td><td>Have 4 sectors of Moravaria</td><td>10,000 Supplies</td><td></td><td></td><td class="branch">Merged</td><td></td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="yes" data-diamonds="no" data-branch="Merged" data-comp="">
+              <td class="k">13</td><td>Poison in the Well</td><td>High Middle Ages</td><td>Recruit 2 Units &amp; Research cultural-building tech</td><td>7,000 Coins</td><td class="chip warn">🟨 Tech</td><td></td><td class="branch">Merged</td><td>Save Monotheism/Medicine</td>
+            </tr>
+            <tr data-age="High Middle Ages" data-research="no" data-diamonds="yes" data-branch="Merged" data-comp="">
+              <td class="k">14</td><td>Ludwig's Last Stand</td><td>High Middle Ages</td><td>Acquire Moravaria</td><td><span class="diamond">35💎 Diamonds</span></td><td></td><td class="diamond">yes</td><td class="branch">Merged</td><td>Final HMA quest</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></div>
+
+<script>
+(function(){
+  const qs = s => document.querySelector(s);
+  const qsa = s => Array.from(document.querySelectorAll(s));
+  const ageSel = qs('#age');
+  const researchSel = qs('#research');
+  const diamondsSel = qs('#diamonds');
+  const branchSel = qs('#branch');
+  const compSel = qs('#compAge');
+  const searchInput = qs('#search');
+  const rows = qsa('#questTable tbody tr');
+
+  function norm(s){ return (s||'').toString().toLowerCase(); }
+
+  function apply(){
+    const age = ageSel.value;
+    const research = researchSel.value; // yes/no/''
+    const diamonds = diamondsSel.value; // yes/no/''
+    const branch = branchSel.value;
+    const comp = compSel.value;
+    const term = norm(searchInput.value);
+
+    rows.forEach(tr=>{
+      let ok = true;
+      if(age && tr.dataset.age !== age) ok = false;
+      if(research){
+        const needs = tr.dataset.research;
+        if(research === 'yes' && needs !== 'yes') ok = false;
+        if(research === 'no' && needs === 'yes') ok = false;
+      }
+      if(diamonds){
+        const dia = tr.dataset.diamonds;
+        if(diamonds === 'yes' && dia !== 'yes') ok = false;
+        if(diamonds === 'no' && dia === 'yes') ok = false;
+      }
+      if(branch && tr.dataset.branch !== branch) ok = false;
+      if(comp && tr.dataset.comp !== comp) ok = false;
+      if(term){
+        const text = norm(tr.innerText);
+        if(!text.includes(term)) ok = false;
+      }
+      tr.style.display = ok ? '' : 'none';
+    });
+  }
+
+  [ageSel, researchSel, diamondsSel, branchSel, compSel].forEach(el=>el.addEventListener('change', apply));
+  searchInput.addEventListener('input', apply);
+})();
+</script>
+
+</body>
+</html>
